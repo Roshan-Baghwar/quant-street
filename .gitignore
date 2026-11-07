@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Research outputs and local data (review before committing)
+data/
+datasets/
+outputs/
+artifacts/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
