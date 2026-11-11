@@ -4,7 +4,7 @@
 **Timezone:** IST (UTC+05:30).  
 **Warning:** Entries/levels may have been manually measured on TradingView and can contain approximation error. Some choices were made after the future chart was visible. These cases must not be used as unbiased performance estimates.
 
-The purpose is to preserve what was discussed, including missed trades and hindsight caveats, before implementing a systematic replay.
+The purpose is to preserve what was discussed, including missed trades, failed/temporary reactions, and hindsight caveats, before implementing a systematic replay.
 
 ## 2026-10-21
 
@@ -72,7 +72,35 @@ The purpose is to preserve what was discussed, including missed trades and hinds
 - Outcome: reported TP hit. Listed distances: risk 5.67, reward 23.82, approximately **4.20R** before costs.
 - Alternative target at Day Low should be tested as a separate predefined variant, not substituted after seeing outcome.
 - **Hindsight/selection warning:** user explicitly noted that 0.75x was selected with the reversal visible; if 0.5x had reversed, that level might have been declared “respected.” 0.75x is not established as the preferred multiple.
-- Chart: https://www.tradingview.com/x/em5x6fMc/
+
+## 2026-11-09
+
+### Daily reference and context
+- VIX session-open candle open: **24.248**.
+- The 03:30 candle was not present on the observed Vantage/TradingView chart; after the 02:40 candle, the next visible candle was 04:30, which appeared as the session-open candle. This case motivates the rule to use the chart/feed's session-open candle rather than hard-code 03:30.
+- Coefficient: **15.87**.
+- Exact Magic %: **24.248 / 15.87 = 1.52791430372%**.
+- Chart value used by the user: **1.52%**.
+- XAUUSD Day Low: **4054.32**, formed at **05:25 IST**.
+- User's manual analysis begins around **07:00 IST**; price had rallied sharply from the low and crossed the 0.5x level by then. Pre-session XAUUSD movement is not used as the day's manual analysis context, though the Day Low formed at 05:25 was used as the anchor in this observation. Whether pre-07:00 extremes are eligible in a formal causal strategy remains an open decision.
+
+### Level interactions and observed path
+- Day Low upper 1.0x level: approximately **4116.08**.
+- Day Low upper 1.25x level: approximately **4131.51**.
+- Day Low upper 0.5x level: approximately **4085.19**.
+- A short reversal was considered at 1.0x and the user noted it would have been stopped. The user is not certain whether they would actually have entered at 1.0x; retain this as a possible/hypothetical attempt, not a confirmed executed trade.
+- Price also showed an attempted large red candle / bearish reaction at 0.75x. The user clarified this was a **temporary pullback** before price continued upward toward 1.0x and 1.25x, not the sustained reversal.
+- At approximately **07:35 IST**, price touched 1.25x and reversed down toward 1.0x.
+- From around 1.0x, price moved back up to 1.25x for a second touch, creating a double-top-like structure.
+- On the second 1.25x touch, price developed sharp downside momentum and fell to the 0.5x level around **4085.19**.
+- The user observed that a short from the 1.25x area could have captured a very large move, described as nearly **1:8 RR** relative to an approximately 50-pip stop. This is an observed chart excursion, not a validated average reward or a backtested trade outcome.
+
+### Trade-management discussion and final V1 direction
+- A fixed SL/TP approach was compared with moving SL to cost-to-cost after +1.5R or +2R and potentially re-entering after a cost-to-cost exit.
+- The user chose to keep V1 simple: **fixed SL and fixed TP only**; no cost-to-cost movement, no trailing stop, no dynamic TP, and no automatic re-entry after exit.
+- Current V1 risk proposal is **50-pip fixed SL and minimum 3R fixed TP**. The pip-to-price conversion and exact deterministic interpretation of “minimum 3R” are unresolved, so this case must not be recalculated as though those specifications were already applied.
+- An earlier manually described stop around **4136.84** (roughly 50–60 pips by the user's chart convention) is not the same thing as the new formal 50-pip V1 parameter until the pip convention is confirmed.
+- Chart: https://www.tradingview.com/x/th3b34HL/
 
 ## Data quality and follow-up
 
