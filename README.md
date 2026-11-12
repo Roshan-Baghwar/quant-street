@@ -8,21 +8,25 @@ It is part of the broader WOLVSTREET vision. The project is intentionally separa
 
 ## Long-term direction
 
-Quant Street is intended to grow beyond a single instrument or strategy. Its first active research track is **XAUUSD Magic Levels**. Over time, research may expand to NASDAQ/USTECH, BTC, and other markets as data, hypotheses, and validation justify it.
+Quant Street is intended to grow beyond a single instrument or strategy. Its first active research track is **XAUUSD Magic Levels**. Other XAUUSD strategy candidates are being documented separately. Over time, research may expand to NASDAQ/USTECH, BTC, and other markets as data, hypotheses, and validation justify it.
 
 The intended evolution is:
 
-- **Research:** instrument- and strategy-specific hypotheses, experiments, and research notebooks.
-- **Shared research infrastructure:** common market data handling, backtesting, experiment tracking, analytics, and validation.
-- **Risk:** strategy-level risk controls, portfolio-level risk, and exposure limits.
+- **Market-specific research:** each market/instrument has its own collection of independently researched strategies. For example, XAUUSD strategies belong under `research/xauusd/`, NASDAQ/USTECH strategies under `research/nasdaq_ustech/`, and BTC strategies under `research/btc/`.
+- **Independent strategy evidence:** every strategy on every market has its own hypothesis, specification, parameters, data requirements, experiments, execution assumptions, risk rules, backtests, and validation record. A strategy's success on one market is not evidence that it works on another.
+- **Cross-market strategy families:** if the same underlying strategy logic is later shown to work on multiple markets, it may be represented in `cross_market_strategies/`. This is a way to organise a genuinely shared strategy family after independent market-level validation, not a shortcut for assuming that performance transfers.
+- **Shared research infrastructure:** common capabilities such as market data handling, indicators, backtesting, experiment tracking, analytics, and validation may be reused across strategies and markets.
+- **Risk:** strategy-level risk controls, portfolio-level risk, and exposure limits remain explicit concerns, distinct from signal generation.
 - **Execution:** initially MetaTrader 5 (MT5), with broker and exchange adapters considered as needed.
 - **WOLVSTREET integration:** a future connection to WOLVS Desk or the broader ecosystem, without requiring this repository to be merged into the main product codebase.
+
+**Important distinction:** reusable code and infrastructure do not imply universally valid strategy performance. Each market/strategy combination must earn its own evidence and approval.
 
 See [Vision](docs/VISION.md), [Architecture](docs/ARCHITECTURE.md), and [Research Principles](docs/RESEARCH_PRINCIPLES.md) for the fuller direction.
 
 ## Intended project structure
 
-This is a **target architecture, not a mandate to implement everything now**. We will introduce modules incrementally when research and evidence require them. Empty abstractions and premature framework-building are intentionally avoided.
+This is a **planned target architecture, not a mandate to implement everything now**. It records the intended organisation so future research and engineering decisions remain consistent. We will introduce directories and modules incrementally when real research or implementation needs justify them. Placeholder folders and premature framework-building are intentionally avoided.
 
 ```text
 quant-street/
@@ -31,44 +35,93 @@ quant-street/
 │   ├── VISION.md
 │   ├── ARCHITECTURE.md
 │   └── RESEARCH_PRINCIPLES.md
+│
 ├── research/
 │   ├── xauusd/
-│   │   └── magic_levels/
+│   │   ├── magic_levels/
+│   │   ├── ema_break_retest/
+│   │   └── future_strategies/
+│   │
 │   ├── nasdaq_ustech/
+│   │   ├── strategy_a/
+│   │   ├── strategy_b/
+│   │   └── future_strategies/
+│   │
 │   └── btc/
+│       ├── strategy_a/
+│       ├── strategy_b/
+│       └── future_strategies/
+│
+├── cross_market_strategies/
+│   └── <independently-validated strategy families>
+│
 ├── shared/
 │   ├── market_data/
+│   ├── indicators/
 │   ├── backtesting/
 │   ├── experiment_tracking/
 │   ├── performance_analytics/
 │   └── validation/
+│
 ├── risk/
 │   ├── strategy_risk/
 │   ├── portfolio_risk/
 │   └── exposure_limits/
+│
 ├── execution/
 │   ├── mt5/
 │   ├── brokers/
 │   └── exchanges/
+│
 └── tests/
 ```
+
+The names `strategy_a`, `strategy_b`, and `future_strategies` are illustrative placeholders in this conceptual tree, not directories that must be created now. Actual strategy folders should use meaningful names once a research candidate exists.
+
+### How strategies move across markets
+
+1. A hypothesis is first recorded and researched within a specific market/instrument track.
+2. Its rules, data, costs, risk, and execution assumptions are specified for that market.
+3. It is tested and validated using that market's own evidence.
+4. If the same strategy logic is proposed for another market, that market gets a separate research instance and validation process.
+5. Only after the evidence supports a shared strategy family across markets should we organise it under `cross_market_strategies/`. Market-specific parameters, constraints, and validation records remain explicit.
+
+A strategy may be adapted for another market, but a materially different rule set should be treated as a distinct strategy or version rather than quietly grouped under the same name.
+
+### Research and deployment lifecycle
+
+Use explicit status labels rather than treating a documented idea as a working system:
+
+- **Research candidate:** hypothesis recorded; rules may be incomplete.
+- **Specification complete:** operational rules and assumptions are defined.
+- **Backtested:** evaluated on historical data with documented assumptions.
+- **Validated:** passed the required out-of-sample and robustness checks for its stated scope.
+- **Paper traded:** evaluated in forward simulation or a paper environment.
+- **Approved for deployment:** separately reviewed for risk, execution, and operational readiness.
+- **Deployed:** running in a controlled environment; subject to monitoring and rollback/suspension rules.
+- **Suspended / retired:** not currently authorised for use, with the reason recorded.
+
+These are research governance stages, not claims that every stage or supporting system currently exists.
 
 ## Current focus
 
 1. Preserve and formalize the XAUUSD Magic Levels hypothesis and its observed rules.
-2. Record research decisions at the time they would have been made, not with future candles visible.
-3. Build reliable historical data and a reproducible backtest before considering automation.
-4. Validate costs, slippage, execution assumptions, robustness, and risk before any live deployment.
+2. Keep other XAUUSD strategy candidates, such as EMA Break-and-Retest, documented and evaluated independently.
+3. Record research decisions at the time they would have been made, not with future candles visible.
+4. Build reliable historical data and a reproducible backtest before considering automation.
+5. Validate costs, slippage, execution assumptions, robustness, and risk before any live deployment.
 
 The initial work is research and documentation. No live trading system is implied by this repository's existence.
 
 ## Working approach
 
 - Keep hypotheses, raw observations, and conclusions distinguishable.
+- Keep each strategy's research record and evidence separate, including when strategies share indicators or infrastructure.
 - Prefer small, testable changes and reproducible experiments.
 - Record parameter choices before examining outcomes where possible.
 - Include failed tests and negative results; do not cherry-pick.
 - Keep research, backtest, paper-trading, and live results clearly separated.
+- Do not transfer performance claims from one market, broker, data source, timeframe, or execution model to another without separate validation.
 - Treat capital preservation and operational safety as first-class concerns.
 
 ## Disclaimer
