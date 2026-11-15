@@ -1,0 +1,4 @@
+# Versions observed working in the initial Windows research environment.
+# Install with: python -m pip install -r requirements.txt
+MetaTrader5==5.0.6231
+pandas==3.1.1
