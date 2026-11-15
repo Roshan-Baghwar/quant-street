@@ -19,12 +19,12 @@ The Python MetaTrader5 package communicates with a locally installed/running MT5
 
 Open Command Prompt in this directory (or use the equivalent path in your clone):
 
-\`\`\`bat
+```bat
 py -3.14 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-\`\`\`
+```
 
 The dependency versions are pinned to the versions observed working in the initial Windows environment:
 - MetaTrader5 5.0.6231
@@ -40,9 +40,9 @@ If a future Python/MT5 package combination requires different versions, test it 
 4. Keep the terminal open.
 5. In Command Prompt, run:
 
-\`\`\`bat
+```bat
 python scripts\mt5_diagnostic.py
-\`\`\`
+```
 
 The diagnostic prints terminal name/company/build, server, account trade mode, currency, balance, XAUUSD symbol specifications, and a small recent M5 sample. It deliberately omits account login IDs and credentials.
 
@@ -58,9 +58,9 @@ The exporter refuses non-demo accounts by default. Do not use --allow-non-demo u
 
 Run:
 
-\`\`\`bat
+```bat
 python scripts\mt5_export_raw_history.py
-\`\`\`
+```
 
 Default settings:
 - Symbol: XAUUSD
@@ -77,11 +77,11 @@ The CSV retains the MT5 fields returned by the terminal and adds a readable time
 
 Optional arguments:
 
-\`\`\`bat
+```bat
 python scripts\mt5_export_raw_history.py --bars 500000
 python scripts\mt5_export_raw_history.py --start-utc 2021-07-02T10:10:00Z
 python scripts\mt5_export_raw_history.py --output-dir D:\QuantStreet\market-data\xauusd
-\`\`\`
+```
 
 The start boundary must include a timezone. Prefer ISO-8601 UTC with Z.
 
@@ -101,9 +101,9 @@ If new evidence suggests an earlier reliable boundary, investigate and document 
 
 Run:
 
-\`\`\`bat
+```bat
 python scripts\mt5_validate_export.py output\XAUUSD_M5_Exness_raw.csv
-\`\`\`
+```
 
 If the output directory is elsewhere, pass the actual CSV path.
 
