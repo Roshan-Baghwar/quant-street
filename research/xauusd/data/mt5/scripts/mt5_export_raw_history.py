@@ -94,6 +94,10 @@ def main() -> int:
         }
         trade_mode = trade_modes.get(account.trade_mode, f"UNKNOWN({account.trade_mode})")
 
+        if "exness" not in str(account.server).lower():
+            print(f"Refusing export: connected server does not identify as Exness ({account.server}).")
+            return 1
+
         if account.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO and not args.allow_non_demo:
             print(f"Refusing export from {trade_mode} account. Use a demo account.")
             print("If a non-demo export is explicitly intended, pass --allow-non-demo.")
