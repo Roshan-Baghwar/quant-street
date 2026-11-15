@@ -78,7 +78,7 @@ A trading idea is a hypothesis, not an established edge. Backtest results are no
 - The pipeline provides MT5 diagnostics, raw history export, validation, setup instructions, and ignore rules. Raw CSVs and generated reports remain local and must not be committed.
 - Office-desktop runtime verification succeeded against an Exness MT5 demo terminal. The exporter produced 380,485 rows from 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC.
 - Initial validator result: `REVIEW_REQUIRED`; 1,407 adjacent intervals are not exactly five minutes. No duplicate timestamps, invalid OHLC rows, or zero tick-volume rows were reported in that run.
-- A local gap inspection classified 1,059 recurring 65-minute intervals, 64 other intraday gaps, and 17 short 10–60-minute gaps, with additional longer closures. These are diagnostic counts, not proof of each gap's cause.
+- A local gap inspection found 1,059 recurring 65-minute intervals and 64 other intraday gaps, of which 17 were short 10–60-minute gaps; additional longer closures were also present. These are diagnostic counts, not proof of each gap's cause.
 - Official Exness schedule information explains the recurring daily rollover pattern in the current schedule. Historical schedules still need date-specific verification before classifying older intervals.
 - An audit progress comment with detailed statistics, priority dates, source links, provisional interpretations, and next actions is recorded on [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649).
 
