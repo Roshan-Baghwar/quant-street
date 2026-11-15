@@ -1,0 +1,147 @@
+# Exness MT5 XAUUSD M5 Data Pipeline
+
+This folder contains reusable Python scripts for inspecting an already-running MetaTrader 5 terminal, exporting XAUUSD M5 history, and auditing the resulting CSV.
+
+**This is data acquisition only.** It does not calculate EMA/ATR indicators, generate strategy signals, backtest, optimise, or place trades.
+
+## 1. Prerequisites
+
+- Windows 10/11.
+- MetaTrader 5 desktop terminal installed.
+- User has manually logged in to the intended Exness **demo** account.
+- The terminal is connected to the broker server and has the XAUUSD symbol.
+- Python 3.14.x (the initial environment was Python 3.14.10).
+- Internet access for installing Python packages and MT5 terminal access to the broker's history.
+
+The Python MetaTrader5 package communicates with a locally installed/running MT5 terminal. This workflow does not store credentials or log in to an account on the user's behalf.
+
+## 2. Set up the environment
+
+Open Command Prompt in this directory (or use the equivalent path in your clone):
+
+\`\`\`bat
+py -3.14 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+\`\`\`
+
+The dependency versions are pinned to the versions observed working in the initial Windows environment:
+- MetaTrader5 5.0.6231
+- pandas 3.1.1
+
+If a future Python/MT5 package combination requires different versions, test it and update this file deliberately.
+
+## 3. Start MT5 and verify the environment
+
+1. Open the Exness MT5 desktop terminal.
+2. Manually log in to the intended demo account.
+3. Wait until the terminal reports a connection.
+4. Keep the terminal open.
+5. In Command Prompt, run:
+
+\`\`\`bat
+python scripts\mt5_diagnostic.py
+\`\`\`
+
+The diagnostic prints terminal name/company/build, server, account trade mode, currency, balance, XAUUSD symbol specifications, and a small recent M5 sample. It deliberately omits account login IDs and credentials.
+
+Check that:
+- The server is the intended Exness demo server.
+- Account trade mode is DEMO.
+- The symbol is XAUUSD, not XAUUSD247.
+- The recent sample has five-minute timestamp spacing.
+
+The exporter refuses non-demo accounts by default. Do not use --allow-non-demo unless a non-demo export is explicitly intended and separately approved.
+
+## 4. Export raw history
+
+Run:
+
+\`\`\`bat
+python scripts\mt5_export_raw_history.py
+\`\`\`
+
+Default settings:
+- Symbol: XAUUSD
+- Timeframe: MT5 TIMEFRAME_M5
+- Requested maximum: 500,000 most-recent bars
+- Inclusive provisional UTC start boundary: 2021-07-02T10:10:00Z
+- Output directory: research\xauusd\data\mt5\output\
+
+The output directory contains:
+- XAUUSD_M5_Exness_raw.csv
+- XAUUSD_M5_Exness_raw.metadata.json
+
+The CSV retains the MT5 fields returned by the terminal and adds a readable time_utc column. The metadata sidecar records retrieval time, terminal/server information, account trade mode (not account login), symbol specifications, row counts, date range, and package versions.
+
+Optional arguments:
+
+\`\`\`bat
+python scripts\mt5_export_raw_history.py --bars 500000
+python scripts\mt5_export_raw_history.py --start-utc 2021-07-02T10:10:00Z
+python scripts\mt5_export_raw_history.py --output-dir D:\QuantStreet\market-data\xauusd
+\`\`\`
+
+The start boundary must include a timezone. Prefer ISO-8601 UTC with Z.
+
+The bar request is a maximum, not a guarantee. MT5 may return fewer bars because of terminal history availability or broker-side history. The exporter reports both the number returned and number retained after the boundary.
+
+### Important historical-resolution limitation
+
+During initial investigation, MT5 returned daily/hourly records for older dates even when Python requested TIMEFRAME_M5. A 500,000-bar request returned 383,798 rows, including 3,314 older daily/hourly records before the first sustained M5 sequence.
+
+The first sustained sequence of 100 consecutive five-minute intervals began at **2021-07-02 10:10:00 UTC**. This is the current provisional boundary, not a claim that every later row is complete or clean.
+
+Never infer a record's actual resolution solely from the requested MT5 timeframe. Check timestamp intervals and inspect the validation report. Do not silently fill gaps, interpolate, resample, or delete irregular rows.
+
+If new evidence suggests an earlier reliable boundary, investigate and document it before changing --start-utc.
+
+## 5. Audit the CSV
+
+Run:
+
+\`\`\`bat
+python scripts\mt5_validate_export.py output\XAUUSD_M5_Exness_raw.csv
+\`\`\`
+
+If the output directory is elsewhere, pass the actual CSV path.
+
+The validator is non-mutating. It checks:
+- Missing/invalid timestamps and chronological ordering.
+- Duplicate timestamps.
+- Missing/non-numeric/non-finite OHLC values.
+- OHLC high/low consistency.
+- Five-minute versus non-five-minute adjacent intervals.
+- Zero tick-volume rows (reported for inspection, not deleted).
+- The first sustained sequence of 100 consecutive M5 intervals and its relationship to the configured boundary.
+
+It writes a JSON report beside the CSV by default, with a .validation.json suffix.
+
+Status meanings:
+- PASS: no detected errors or warnings.
+- REVIEW_REQUIRED: no structural errors detected, but warnings (such as non-five-minute intervals) need human classification.
+- FAIL: structural errors detected.
+
+Weekend/session closures and missing-data gaps can both produce non-five-minute intervals. The validator reports intervals; it does not decide automatically which are expected closures. Review the distribution and compare with the broker's trading schedule before using the data.
+
+A successful audit is a data-integrity checkpoint, not evidence of a trading edge.
+
+## 6. Local data and Git policy
+
+The nested .gitignore excludes:
+- CSV exports.
+- Metadata and validation JSON sidecars.
+- Logs.
+- Python virtual environments and caches.
+- Local environment files.
+
+**Commit scripts, dependency declarations, and documentation only.** Do not commit raw or processed market data, metadata sidecars, account identifiers, credentials, or terminal configuration.
+
+Keep an independent backup of local datasets. GitHub is the source of truth for code and documentation, not the market-data store.
+
+## 7. Current research boundary
+
+Provisional earliest M5 boundary: 2021-07-02 10:10:00 UTC.
+
+The boundary remains provisional until a complete export is audited and the interval history is understood. Do not calculate EMA20/ATR14 or begin strategy testing as part of this pipeline task.
