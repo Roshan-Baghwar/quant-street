@@ -2,7 +2,7 @@
 
 > **Purpose:** This is the entry point for recovering QuantStreet's current research context in a fresh ChatGPT session, on another device, or with another authorised collaborator. Read this file first, then inspect the linked source records and the current GitHub state before continuing work.
 >
-> **Last checkpoint:** 2026-11-15  
+> **Last checkpoint:** 2026-11-16  
 > **Repository:** [Roshan-Baghwar/quant-street](https://github.com/Roshan-Baghwar/quant-street)  
 > **Integration branch:** `dev`  
 > **Decision authority:** Roshan Baghwar
@@ -82,7 +82,7 @@ A trading idea is a hypothesis, not an established edge. Backtest results are no
 - Official Exness schedule information explains the recurring daily rollover pattern in the current schedule. Historical schedules still need date-specific verification before classifying older intervals.
 - An audit progress comment with detailed statistics, priority dates, source links, provisional interpretations, and next actions is recorded on [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649).
 
-**Next task:** Continue the historical gap audit for Issue #9. Obtain/verify date-specific historical Exness XAUUSD trading schedules, classify irregular intervals using the agreed vocabulary below, and document evidence. Keep uncertain cases unresolved rather than inferring causes from candle shape or a current schedule.
+**Next task:** Continue the historical gap audit for Issue #9, beginning with 2025-01-03 11:45–12:45 UTC. A provisional evidence log now records investigations of selected February 2022, March 2024, August 2024, and December 2024 gaps. See [Historical gap audit progress](./xauusd/data/HISTORICAL_GAP_AUDIT_PROGRESS.md). These cases remain provisional; the full 1,407 irregular intervals are not yet classified and the dataset remains `REVIEW_REQUIRED`.
 
 Agreed classification vocabulary:
 
@@ -174,6 +174,7 @@ A validator `PASS` alone is not equivalent to research approval. A `REVIEW_REQUI
 | [XAUUSD data workspace](./xauusd/data/README.md) | Data workspace guidance |
 | [MT5 pipeline instructions](./xauusd/data/mt5/README.md) | Local setup, diagnostics, export, validation |
 | [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9) | Active acquisition and audit work |
+| [Historical gap audit progress](./xauusd/data/HISTORICAL_GAP_AUDIT_PROGRESS.md) | Interim evidence log for selected historical irregular intervals; not final approval |
 | [Issue #9 audit progress comment](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649) | Detailed runtime and gap-audit checkpoint |
 | [PR #10](https://github.com/Roshan-Baghwar/quant-street/pull/10) | Merged MT5 pipeline implementation |
 | [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) | Initial strategy/risk baseline; inspect for exact approved details |
