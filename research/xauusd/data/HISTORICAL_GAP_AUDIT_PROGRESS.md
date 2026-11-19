@@ -172,3 +172,80 @@ These are **provisional investigation outcomes**, not final classifications of a
 
 ---
 This report is an interim audit evidence log. It does not certify the external archive, establish feed identity, approve an exclusion policy, or approve the MT5 dataset for research.
+
+
+## 7. Addendum — January 2025 and batch investigations through 2026-04-01
+
+> **Addendum date:** 2026-11-19  
+> This addendum extends the earlier checkpoint above. Where the earlier “Next actions” section refers to January 2025 investigations as future work, this addendum supersedes that sequence: those four January 2025 cases and the nine batch cases below have now been inspected.
+
+### 7.1 January 2025 investigations
+
+The January 2025 third-party archive was inspected for four priority intervals:
+
+| MT5 interval (UTC) | Missing M5 bars | External ticks in missing interval | External archive observation | Provisional disposition |
+|---|---:|---:|---|---|
+| 2025-01-03 11:45 → 12:45 | 11 | 0 | Archive silent during gap; 915 ticks in inspection window. Boundary candles and tick counts were broadly close to MT5, with the familiar approximately -0.056 price difference. | Schedule `UNVERIFIED`; integrity `UNVERIFIED` |
+| 2025-01-06 21:55 → 23:05 | 13 | 0 | Archive silent from 22:00 through 23:00; 635 ticks in inspection window. Boundary tick counts closely matched MT5 and OHLC showed the familiar approximate offset. | Schedule `UNVERIFIED`; integrity `UNVERIFIED` |
+| 2025-01-08 18:50 → 19:00 | 1 | 0 | Archive had no ticks from 18:55 through 19:02; activity resumed at 19:03:59.889. Boundary tick counts were broadly similar, but the resumed 19:00 bucket began late. | Schedule `UNVERIFIED`; integrity `UNVERIFIED` |
+| 2025-01-30 21:55 → 23:05 | 13 | 0 | Archive silent from 21:58 through 23:05; first resumed tick was 23:06:53.392. Boundary OHLC values were close to MT5, generally around the familiar price offset. | Schedule `UNVERIFIED`; integrity `UNVERIFIED` |
+
+For all four intervals, the archive and MT5 both show inactivity across the missing buckets. Because the archive is not authenticated as an independent feed, matching inactivity cannot distinguish a market pause from shared upstream interruption or archive collection loss.
+
+### 7.2 April 2025–April 2026 batch investigation
+
+The nine remaining priority cases were inspected in one batch using seven monthly archives. The detailed evidence, all 36 boundary comparisons, per-gap tick activity, method, and limitations are recorded in [HISTORICAL_GAP_AUDIT_BATCH_2025-04_TO_2026-04.md](./HISTORICAL_GAP_AUDIT_BATCH_2025-04_TO_2026-04.md).
+
+Aggregate results:
+
+- 9 gaps inspected.
+- 74 expected missing M5 buckets.
+- 0 external ticks in those 74 missing buckets.
+- 36 boundary comparison rows generated.
+- All nine schedule assessments remain `UNVERIFIED`.
+- All nine data-integrity assessments remain `UNVERIFIED`.
+- External evidence descriptor for these nine cases: `MATCHING INTERRUPTION`.
+
+Boundary comparison quality was mixed. G17 (2025-04-24) and G21 (2026-01-27) showed close numerical agreement at most selected boundaries. G16, G18, G19, G20, G22, G23, and G24 had anomalous, incomplete, low-activity, or inconsistent boundary observations. These comparisons do not authenticate feed identity or establish independence.
+
+### 7.3 Consolidated disposition of the 24 priority cases
+
+| Priority case | Schedule assessment | Data-integrity assessment | Evidence note |
+|---|---|---|---|
+| 2022-02-08 23:45 → 2022-02-09 01:20 | `UNVERIFIED` | `UNVERIFIED` | External archive also interrupted |
+| 2022-02-11 02:55 → 03:50 | `UNVERIFIED` | `POSSIBLE_DATA_INTERRUPTION` | External activity across all missing minutes |
+| 2022-02-21 03:10 → 03:50 | `UNVERIFIED` | `POSSIBLE_DATA_INTERRUPTION` | External activity across all missing minutes |
+| 2022-02-22 03:40 → 03:50 | `UNVERIFIED` | `POSSIBLE_DATA_INTERRUPTION` | External activity in missing buckets |
+| 2024-03-20 22:15 → 22:25 | `UNVERIFIED` | `UNVERIFIED` | External evidence incomplete/anomalous |
+| 2024-08-09 14:10 → 14:25 | `UNVERIFIED` | `POSSIBLE_DATA_INTERRUPTION` | Continuous external activity in both missing buckets |
+| 2024-08-28 four-gap cluster | `UNVERIFIED` | `POSSIBLE_DATA_INTERRUPTION` | External activity in all 7 actual missing candles |
+| 2024-12-11 07:55 → 08:05 | `UNVERIFIED` | `UNVERIFIED` | Both datasets show an interruption |
+| 2025-01-03 11:45 → 12:45 | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity |
+| 2025-01-06 21:55 → 23:05 | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity |
+| 2025-01-08 18:50 → 19:00 | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity |
+| 2025-01-30 21:55 → 23:05 | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity |
+| 2025-04-14 14:00 → 14:20 (G16) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; anomalous boundary |
+| 2025-04-24 20:55 → 22:20 (G17) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; close boundary agreement |
+| 2025-11-28 08:10 → 08:55 (G18) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; weak boundary corroboration |
+| 2025-12-07 23:25 → 23:45 (G19) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; inconsistent boundary agreement |
+| 2025-12-17 23:00 → 23:10 (G20) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; partial boundaries |
+| 2026-01-27 21:55 → 23:10 (G21) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; close boundary agreement |
+| 2026-02-01 23:00 → 23:10 (G22) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; low-activity/anomalous boundaries |
+| 2026-03-05 21:55 → 23:05 (G23) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; inconsistent boundary agreement |
+| 2026-04-01 20:55 → 22:15 (G24) | `UNVERIFIED` | `UNVERIFIED` | Matching archive inactivity; inconsistent/partial boundaries |
+
+The four August 28 intervals are counted as four priority cases, with seven actual missing M5 candles in total. The table therefore contains 24 priority cases.
+
+### 7.4 Current scope and next actions
+
+The targeted investigation of all 24 priority cases is now complete. This does **not** mean the historical gap audit is complete: the original export contains 1,407 non-five-minute adjacent intervals, and the 24 priority cases are only a selected subset.
+
+Next actions:
+
+1. Seek date-specific historical official Exness schedule evidence where available; do not extrapolate current schedules backwards.
+2. Determine whether a genuinely independent historical data source can resolve selected ambiguous cases. Do not repeat downloads from the same third-party endpoint without a specific unresolved question.
+3. Review the recurring 65-minute intervals and the remaining non-priority irregular intervals using a reproducible classification process.
+4. Review the earliest-history boundary and known historical timeframe-resolution anomaly.
+5. Document remaining uncertainty and any proposed exclusion policy before asking for dataset approval.
+
+**Dataset status remains `REVIEW_REQUIRED` — NOT APPROVED FOR EMA calculations, strategy backtesting, optimisation, paper trading, or live execution.**
