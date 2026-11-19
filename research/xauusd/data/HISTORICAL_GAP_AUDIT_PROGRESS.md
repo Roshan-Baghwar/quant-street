@@ -1,7 +1,7 @@
 # XAUUSD M5 Historical Gap Audit — Progress Record
 
 > **Status:** Interim evidence log; not a final dataset-quality approval.  
-> **Audit checkpoint:** 2026-11-16  
+> **Audit checkpoint:** 2026-11-19  
 > **Repository:** `Roshan-Baghwar/quant-street`  
 > **Related work:** [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9)  
 > **Dataset:** Local Exness MT5 XAUUSD M5 export, 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC.
@@ -238,14 +238,39 @@ The four August 28 intervals are counted as four priority cases, with seven actu
 
 ### 7.4 Current scope and next actions
 
-The targeted investigation of all 24 priority cases is now complete. This does **not** mean the historical gap audit is complete: the original export contains 1,407 non-five-minute adjacent intervals, and the 24 priority cases are only a selected subset.
+The targeted investigation of all 24 priority cases is complete. The recurring 65-minute interval inventory and the 249-event weekend-family screening have also been completed as pattern and candle-screening exercises. Neither exercise certifies every historical schedule or completes the full dataset audit.
+
+The original 1,407 irregular adjacent intervals now reconcile by observed pattern scope:
+
+- 1,059 recurring 65-minute intervals;
+- 249 Friday-to-Sunday weekend-family intervals;
+- 99 remaining irregular intervals outside those two recurring families.
+
+The weekend investigation is consolidated in [XAUUSD M5 Weekend Closure and Reopening Audit](./WEEKEND_CLOSURE_AUDIT.md). Its conclusions remain provisional where historical schedule evidence is unavailable. The 2021-08-08 reopening candle is recorded as a suspected contaminated or misaggregated candle; its root cause is unknown and the original source row remains unchanged.
 
 Next actions:
 
-1. Seek date-specific historical official Exness schedule evidence where available; do not extrapolate current schedules backwards.
-2. Determine whether a genuinely independent historical data source can resolve selected ambiguous cases. Do not repeat downloads from the same third-party endpoint without a specific unresolved question.
-3. Review the recurring 65-minute intervals and the remaining non-priority irregular intervals using a reproducible classification process.
-4. Review the earliest-history boundary and known historical timeframe-resolution anomaly.
-5. Document remaining uncertainty and any proposed exclusion policy before asking for dataset approval.
+1. Investigate the remaining 99 irregular intervals using reproducible evidence and date-specific historical schedule sources where available.
+2. Preserve the distinction between observed timestamp patterns and verified historical market schedules; do not extrapolate current schedules backwards.
+3. Review the earliest-history boundary and known historical timeframe-resolution anomaly.
+4. Document remaining uncertainty and any proposed exclusion policy before asking for dataset approval.
 
 **Dataset status remains `REVIEW_REQUIRED` — NOT APPROVED FOR EMA calculations, strategy backtesting, optimisation, paper trading, or live execution.**
+
+
+## 8. Weekend closure family audit — 2026-11-19
+
+The 249 Friday-to-Sunday irregular intervals were separated into two exact timestamp-duration families and screened for reopening-candle integrity. The detailed consolidated report is [XAUUSD M5 Weekend Closure and Reopening Audit](./WEEKEND_CLOSURE_AUDIT.md).
+
+Summary:
+
+- 55 intervals are 2,945 minutes; 194 intervals are 2,950 minutes. The five-minute distinction is retained.
+- All 249 reopening candles were present, had valid OHLC, and had positive tick volume.
+- Following-candle continuity was observed for 54/55 in the 2,945-minute family and 193/194 in the 2,950-minute family. One downstream continuity exception remains in each family.
+- Activity and range diagnostics were completed. The family-level activity differences are confounded by calendar period and are descriptive only.
+- Twenty-two reopening-range events were flagged and inspected. One missing post-reopening candle was found at 2026-02-01 23:05 UTC; it is already priority case G22.
+- The 2021-08-08 22:00 UTC candle is a strong candle-level anomaly candidate. Its OHLC and tick volume closely match the aggregate of the following eleven M5 candles. The proposed disposition is `SUSPECTED_CONTAMINATED_OR_MISAGGREGATED_CANDLE`; root cause is unknown. The source row was not modified.
+
+The observed family patterns are not equivalent to historical schedule verification. The current 2026 Exness schedule provides limited corroboration for the 2,950-minute family only; it is not proof of the full 2021–2026 schedule history. The third-party archive remains unauthenticated and is not proven independent of the MT5 demo feed.
+
+**Overall audit remains `REVIEW_REQUIRED`.** No strategy research or trading stage is approved.
