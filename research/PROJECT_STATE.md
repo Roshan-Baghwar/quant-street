@@ -94,7 +94,7 @@ The irregular intervals comprise 1,059 recurring 65-minute patterns, 249 Friday-
 
 - [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) records the initial strategy/risk baseline and was previously merged into `dev`. Inspect the PR and current files for exact approved details before relying on any parameter or risk figure.
 - The EMA Cross-and-Retest Rejection concept is a **research candidate**, not a validated strategy or established edge. Its discussions/specification are separate from the current data-audit task.
-- Strategy calculations, indicator analysis, backtesting, optimisation, and performance claims remain blocked until the historical dataset is audited and explicitly approved by Roshan.
+- Strategy calculations and historical experiments may proceed under the approved Research Dataset v1 manifest. Strategy-specific testing should follow validation of the generic backtester; optimisation and performance claims require reproducible experiment records and appropriate out-of-sample/robustness checks. Demo forward-testing and live execution remain separately gated.
 - No live trading is authorised by these research records.
 
 ---
@@ -137,7 +137,7 @@ Pinned dependencies: `MetaTrader5==5.0.6231`, `pandas==3.1.1`.
 - Duplicate rows: 0.
 - Invalid OHLC rows: 0.
 - Zero tick-volume rows: 0.
-- First sustained sequence of 100 consecutive M5 intervals begins at the provisional boundary and continues through 2021-07-02 18:30 UTC.
+- First sustained sequence of 100 consecutive M5 intervals begins at the operational v1 boundary and continues through 2021-07-02 18:30 UTC.
 - Validator status: `REVIEW_REQUIRED`, because irregular intervals still require classification.
 
 The provisional start boundary is not a complete historical integrity certification. The raw export and generated audit files exist only on the user's local machine; their paths and contents are not part of this repository.
