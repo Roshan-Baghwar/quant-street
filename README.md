@@ -113,6 +113,16 @@ These are research governance stages, not claims that every stage or supporting 
 
 The initial work is research and documentation. No live trading system is implied by this repository's existence.
 
+## Current XAUUSD data-audit status (2026-11-21)
+
+The first active research track is still blocked on historical-data quality review. The original local Exness MT5 XAUUSD M5 export contains 380,485 rows and 1,407 irregular adjacent intervals. These reconcile into 1,059 recurring 65-minute patterns, 249 Friday-to-Sunday weekend patterns, and 99 remaining irregular intervals. The 99 include 24 priority cases already investigated and 75 additional intervals grouped into 46 exact signatures. Pattern grouping does not certify historical Exness schedules.
+
+A read-only MT5 history probe found 3,313 earlier records before the configured 2021-07-02 10:10 UTC boundary, but none of those records formed an exact M5 interval. Keep that timestamp as the operational start of the first sustained M5 sequence; do not append the earlier daily/hourly-resolution records.
+
+The dataset remains `REVIEW_REQUIRED`. No research exclusion policy or research-eligible dataset has been approved. Do not begin EMA calculations, strategy backtesting, optimisation, paper trading, or live execution until the audit is complete and Roshan explicitly approves the dataset for a named purpose.
+
+See [QuantStreet Project State](research/PROJECT_STATE.md) and the [2026-11-21 XAUUSD audit continuation checkpoint](research/xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md) for the complete status and next steps.
+
 ## Working approach
 
 - Keep hypotheses, raw observations, and conclusions distinguishable.
