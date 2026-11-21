@@ -1,217 +1,115 @@
 # QuantStreet Project State
 
-> **Purpose:** This is the entry point for recovering QuantStreet's current research context in a fresh ChatGPT session, on another device, or with another authorised collaborator. Read this file first, then inspect the linked source records and the current GitHub state before continuing work.
+> **Purpose:** Recovery entry point for a fresh ChatGPT session or authorised collaborator. Inspect the current repository and linked GitHub records before continuing.
 >
-> **Last checkpoint:** 2026-11-21  
+> **Last updated:** 2026-11-21  
 > **Repository:** [Roshan-Baghwar/quant-street](https://github.com/Roshan-Baghwar/quant-street)  
 > **Integration branch:** `dev`  
 > **Decision authority:** Roshan Baghwar
 
-This file is a navigation and continuation checkpoint, not a substitute for detailed specifications, issue discussions, code, audit reports, or PR history. Update it when a meaningful milestone, decision, or next action changes.
+## 1. Current decision and milestone
 
----
+**Current milestone: research-data foundation and strategy-agnostic backtester development.**
 
-## 1. Start here: fresh-session recovery protocol
+On 2026-11-21, Roshan explicitly approved the existing Exness MT5 XAUUSD M5 source for **controlled historical research and backtester development**, subject to the documented limitations and experiment-level handling requirements.
 
-When starting a new ChatGPT session or handing work to a new assistant/collaborator:
+This is not approval for demo forward-testing, live execution, or real-capital deployment. A profitable historical backtest alone is not sufficient to advance a strategy.
 
-1. Open this file from the repository's current `dev` branch.
-2. Read the root [README](../README.md), [Vision](../docs/VISION.md), [Architecture](../docs/ARCHITECTURE.md), and [Research Principles](../docs/RESEARCH_PRINCIPLES.md) to understand the project's purpose and governance.
-3. Inspect the current `dev` and `main` branch heads and recent commits. Do not assume the checkpoint is still the latest state.
-4. Inspect every linked active issue and relevant PR, including comments and merge status. Issue discussions may contain newer audit evidence or decisions than this summary.
-5. Read the detailed strategy/data documents linked below. Treat those documents and reviewed GitHub records as authoritative; do not reconstruct missing facts from conversational memory or guess.
-6. Reconcile this checkpoint against the live repository. If anything conflicts, report the discrepancy and identify the newest authoritative record before proceeding.
-7. State back:
-   - what is completed;
-   - what is approved;
-   - what remains provisional or unresolved;
-   - the current blocker;
-   - the exact next task.
-8. Continue only within the approved scope. Ask Roshan before making a material research, strategy, risk, architecture, or workflow decision that has not already been approved.
+Authoritative records:
+- [Issue #16 — Close XAUUSD data audit and begin backtesting foundation](https://github.com/Roshan-Baghwar/quant-street/issues/16)
+- [Research Dataset v1 manifest](./xauusd/data/RESEARCH_DATASET_V1.md)
+- [Audit closure report](./xauusd/data/AUDIT_CLOSURE_REPORT_2026-11-21.md)
+- [Original audit continuation checkpoint](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md), retained as historical evidence of the earlier audit-time status.
 
-### Access limitation
+## 2. Project governance
 
-A repository URL does not itself guarantee that a ChatGPT session can access a private repository. The session needs an authorised GitHub connection or the relevant repository content supplied by Roshan. If access is unavailable, say so explicitly and request the minimum necessary files/records. Never claim to have inspected GitHub when it has not been accessible.
-
----
-
-## 2. Project governance and working protocol
-
-- **GitHub is QuantStreet's durable project memory and source of truth.** Chat sessions are replaceable reasoning/work sessions.
-- **Roshan is the final decision authority.** An assistant may analyse, recommend, review, and prepare changes, but must not silently convert a hypothesis into an approved decision.
-- **Chat is where we think. Git is where QuantStreet remembers.**
-- Keep `main` stable and `dev` as the integration/staging branch.
-- Use scoped task branches and PRs into `dev`; review before merging.
-- Roshan manually merges approved PRs. **Do not auto-merge** or merge on Roshan's behalf unless explicitly authorised for that specific action.
-- Record meaningful decisions, rejected approaches, assumptions, evidence, unresolved questions, and next steps in GitHub.
-- Distinguish **confirmed facts**, **working hypotheses**, **provisional interpretations**, **approved decisions**, and **open questions**.
-- Preserve negative results and uncertainty. Do not cherry-pick evidence.
+- GitHub is QuantStreet's durable project memory and source of truth.
+- Roshan is the final decision authority.
+- Chat is where we think. Git is where QuantStreet remembers.
+- Keep `main` stable and `dev` as the integration branch.
+- Use scoped task branches and PRs into `dev`.
+- Roshan manually reviews and merges PRs. Do not auto-merge.
+- Preserve uncertainty, negative results, and historical decision context.
 - Do not commit raw market data, generated datasets, local audit outputs, credentials, or account identifiers.
-- Do not start strategy calculations or backtests until the relevant dataset has passed its audit and Roshan has explicitly approved the dataset for research.
+- Do not silently turn a hypothesis or provisional interpretation into an approved fact.
 
-### Source-of-truth order
+### Fresh-session recovery
 
-When records differ, use this order and explain any conflict:
+1. Read this file, the root README, [Vision](../docs/VISION.md), [Architecture](../docs/ARCHITECTURE.md), and [Research Principles](../docs/RESEARCH_PRINCIPLES.md).
+2. Inspect current `dev` and `main` heads, recent commits, active issues, and relevant PRs/comments.
+3. Read the linked dataset manifest, audit report, and strategy specifications.
+4. Reconcile this checkpoint with current GitHub state; newer approved records take precedence.
+5. State what is completed, approved, unresolved, and the exact next task before making changes.
 
-1. Current source code, reviewed specifications, and approved research documents on the relevant branch.
-2. Latest relevant merged PRs/commits and their review discussions.
-3. Active issue descriptions and chronological issue comments containing evidence or explicit decisions.
-4. This project-state checkpoint as a navigation summary.
-5. Chat history or assistant memory only as a discovery aid, never as the sole authority for a project decision.
+## 3. Dataset v1 — approved scope and identity
 
----
-
-## 3. Current project snapshot
-
-### Overall direction
-
-QuantStreet is a research-first quantitative trading initiative within the broader WOLVSTREET vision. It is intended to support independent research across markets, with reusable infrastructure introduced only when justified. XAUUSD is the first active research market. MT5 is the initial data/execution environment under investigation; future markets and execution venues require their own evidence and validation.
-
-A trading idea is a hypothesis, not an established edge. Backtest results are not guarantees. Research, paper trading, and live deployment are separate approval stages.
-
-### Active workstream: XAUUSD historical data acquisition and quality audit
-
-**Status:** **Current focus — data quality audit; dataset is NOT approved for strategy research.** 
-
-- [Issue #9 — Build reproducible Exness MT5 XAUUSD M5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/issues/9) remains open for final historical gap disposition, whole-dataset audit closure, and explicit research-eligibility decision; initial runtime and export verification have already been performed.
-- [PR #10 — Reproducible Exness MT5 XAUUSD M5 pipeline](https://github.com/Roshan-Baghwar/quant-street/pull/10) was merged into `dev` on 2026-11-15. Merge commit: `a1a6a7c7a47b6f322c491a4f607bd5834b784199`.
-- The pipeline provides MT5 diagnostics, raw history export, validation, setup instructions, and ignore rules. Raw CSVs and generated reports remain local and must not be committed.
-- Office-desktop runtime verification succeeded against an Exness MT5 demo terminal. The exporter produced 380,485 rows from 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC.
-- Initial validator result: `REVIEW_REQUIRED`; 1,407 adjacent intervals are not exactly five minutes. No duplicate timestamps, invalid OHLC rows, or zero tick-volume rows were reported in that run.
-- A local gap inspection found 1,059 recurring 65-minute intervals and 64 other intraday gaps, of which 17 were short 10–60-minute gaps; additional longer closures were also present. These are diagnostic counts, not proof of each gap's cause.
-- Official Exness schedule information explains the recurring daily rollover pattern in the current schedule. Historical schedules still need date-specific verification before classifying older intervals.
-- An audit progress comment with detailed statistics, priority dates, source links, provisional interpretations, and next actions is recorded on [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649).
-
-**Latest audit checkpoint (2026-11-21):** The 2026-11-19 evidence remains intact and has been extended by [Audit continuation checkpoint](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md). The original 380,485-row CSV was reconciled against the local gap inventory: all 1,407 irregular intervals matched exactly, with zero raw-only or inventory-only gaps; duplicate timestamps, invalid OHLC, and zero/non-positive tick volume were all zero. The 1,407 intervals group by observed pattern into 1,059 recurring 65-minute intervals, 249 Friday-to-Sunday intervals (55 at 2,945 minutes and 194 at 2,950 minutes), and 99 remaining intervals. The 99 comprise the 24 priority cases already investigated plus 75 additional cases grouped into 46 exact signatures. The 75 are not yet historically classified; calendar patterns are triage clues only. A read-only MT5 history probe on 2026-11-21 returned 3,313 records before the configured 2021-07-02 10:10 UTC boundary, but none of those intervals was M5 (0 exact M5, 3,313 non-M5). Retain 2021-07-02 10:10 UTC as the operational beginning of the first sustained M5 sequence; do not append earlier coarse-resolution records. The probe's current history is newer than the original capture and does not replace the raw CSV. Dataset status remains `REVIEW_REQUIRED`; no research exclusion policy or research approval has been granted.
-
-**Current irregular-interval scope:** 1,407 total intervals = 1,059 recurring 65-minute patterns + 249 Friday-to-Sunday patterns + 99 remaining intervals. The 99 contain 24 priority cases already investigated and 75 additional intervals grouped into 46 exact signatures. Repeated calendar-aligned groups suggest likely holiday/early-close patterns, but historical Exness schedules have not been established for them. Two repeated clusters remain especially unexplained: 2022-02-23/24/25 (01:50→03:50 UTC) and 2023-03-13/14/15 (20:55→23:00 UTC). Pattern grouping is triage, not historical certification. Current schedule evidence must not be extrapolated backwards; the third-party archive is unauthenticated and not proven independent of the MT5 demo feed.
-
-**Earliest-history decision (2026-11-21):** A read-only request for 500,000 M5 bars returned 385,178 rows, including 3,313 records before the configured boundary. Those 3,313 records had zero exact M5 intervals and 3,313 non-M5 intervals; they appear as daily/hourly-resolution records. Keep `2021-07-02 10:10 UTC` as the operational beginning of the first sustained M5 sequence. Do not append earlier records or replace the original export. The current probe returned 381,865 rows at/after the boundary, compared with the original export's 380,485 rows; this is a later terminal-history snapshot, not a replacement dataset.
-
-**Next task:** Finish the 99-interval triage by creating a complete interval-level disposition manifest for all 1,407 intervals, retaining `UNVERIFIED` where historical evidence is absent. Then run final whole-dataset validation and prepare a final audit report plus a proposed research eligibility/exclusion policy for Roshan's explicit decision. No EMA calculations, strategy backtesting, optimisation, paper trading, or live execution is approved.
-
-Agreed classification vocabulary:
-
-- `SCHEDULED_CLOSURE`
-- `EXTENDED_SCHEDULED_CLOSURE`
-- `POSSIBLE_DATA_INTERRUPTION`
-- `UNVERIFIED`
-
-Do not delete, fill, interpolate, resample, or silently discard candles/gaps. Do not modify the raw CSV. Use local diagnostic scripts and share compact outputs; do not repeatedly request or upload the raw dataset when targeted summaries are sufficient.
-
-### Other XAUUSD strategy work
-
-- [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) records the initial strategy/risk baseline and was previously merged into `dev`. Inspect the PR and current files for exact approved details before relying on any parameter or risk figure.
-- The EMA Cross-and-Retest Rejection concept is a **research candidate**, not a validated strategy or established edge. Its discussions/specification are separate from the current data-audit task.
-- Strategy calculations, indicator analysis, backtesting, optimisation, and performance claims remain blocked until the historical dataset is audited and explicitly approved by Roshan.
-- No live trading is authorised by these research records.
-
----
-
-## 4. Data pipeline: current technical facts
-
-The following records describe the office-desktop run on 2026-11-15. Treat them as observations from that specific environment, not universal broker specifications.
-
-### Repository implementation
-
-The merged PR #10 added:
-
-- `research/xauusd/data/README.md`
-- `research/xauusd/data/mt5/.gitignore`
-- `research/xauusd/data/mt5/README.md`
-- `research/xauusd/data/mt5/requirements.txt`
-- `research/xauusd/data/mt5/scripts/mt5_diagnostic.py`
-- `research/xauusd/data/mt5/scripts/mt5_export_raw_history.py`
-- `research/xauusd/data/mt5/scripts/mt5_validate_export.py`
-
-Pinned dependencies: `MetaTrader5==5.0.6231`, `pandas==3.1.1`.
-
-### Runtime observations
-
-- Python 3.14.10; MT5 terminal build 6314.
-- MT5 Python package 5.0.6231; pandas 3.1.1.
-- Connected demo server identified as Exness; account balance and login identifiers are intentionally not repeated here.
-- Symbol inspected: `XAUUSD`, not `XAUUSD247`.
-- Observed symbol characteristics: digits 3, point/tick size 0.001, contract size 100, minimum volume 0.01. Re-check from the actual terminal before any future risk calculation or execution work.
-- Diagnostic confirmed terminal connectivity and recent M5 feed; it did not certify the entire historical dataset.
-
-### Export and initial validation
-
-- Requested up to 500,000 bars; MT5 returned 383,798 records before the provisional boundary.
-- Exported 380,485 rows after applying the inclusive provisional start boundary `2021-07-02T10:10:00Z`.
-- First exported timestamp: `2021-07-02 10:10:00 UTC`.
-- Last exported timestamp: `2026-11-13 21:55:00 UTC`.
-- Exact five-minute intervals: 379,077.
-- Non-five-minute intervals: 1,407.
-- Duplicate rows: 0.
-- Invalid OHLC rows: 0.
-- Zero tick-volume rows: 0.
-- First sustained sequence of 100 consecutive M5 intervals begins at the provisional boundary and continues through 2021-07-02 18:30 UTC.
-- Validator status: `REVIEW_REQUIRED`, because irregular intervals still require classification.
-
-The provisional start boundary is not a complete historical integrity certification. The raw export and generated audit files exist only on the user's local machine; their paths and contents are not part of this repository.
-
----
-
-## 5. Research decision safeguards
-
-Before any strategy research begins on this dataset:
-
-1. Resolve or explicitly disposition the irregular intervals with historical schedule evidence where available.
-2. Separate scheduled market closures from possible missing-data/feed interruptions.
-3. Review the earliest-history boundary and any known MT5 timeframe anomalies.
-4. Confirm the validator's results and document any limitations that remain.
-5. Produce a reviewed historical-data quality record in the repository, without committing raw market data.
-6. Obtain Roshan's explicit approval to freeze/version the dataset for a named research purpose.
-
-A validator `PASS` alone is not equivalent to research approval. A `REVIEW_REQUIRED` result is not a reason to silently discard irregular intervals. Any exclusion policy must be explicit, justified, reproducible, and approved before use.
-
----
-
-## 6. Key links
-
-| Resource | Purpose / status |
+| Attribute | Value |
 |---|---|
-| [Repository README](../README.md) | Project purpose, target architecture, research lifecycle |
-| [Vision](../docs/VISION.md) | Long-term direction |
-| [Architecture](../docs/ARCHITECTURE.md) | Architectural principles |
-| [Research Principles](../docs/RESEARCH_PRINCIPLES.md) | Research governance |
-| [Research tracks](./README.md) | Market-specific research navigation |
-| [XAUUSD data workspace](./xauusd/data/README.md) | Data workspace guidance |
-| [MT5 pipeline instructions](./xauusd/data/mt5/README.md) | Local setup, diagnostics, export, validation |
-| [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9) | Active acquisition and audit work |
-| [Historical gap audit progress](./xauusd/data/HISTORICAL_GAP_AUDIT_PROGRESS.md) | Interim evidence log for selected historical irregular intervals; not final approval |
-| [Batch gap audit evidence](./xauusd/data/HISTORICAL_GAP_AUDIT_BATCH_2025-04_TO_2026-04.md) | Detailed evidence for nine batch-inspected priority gaps, 74 missing buckets, and 36 boundary comparisons; not final approval |
-| [Weekend closure and reopening audit](./xauusd/data/WEEKEND_CLOSURE_AUDIT.md) | Consolidated evidence for 249 weekend intervals, reopening-candle screening, 22 flagged events, and the 2021-08-08 candle anomaly; not dataset approval |
-| [Audit continuation checkpoint (2026-11-21)](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md) | Consolidated current state: 1,407-gap reconciliation, 99 remaining intervals / 46 patterns, 24 priority cases, and earliest-history boundary probe; not dataset approval |
-| [Issue #9 audit progress comment](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649) | Earlier detailed runtime and gap-audit checkpoint |
-| [Issue #9 continuation comment (2026-11-21)](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-7058550808) | Latest audit status and next steps, linked to PR #15 |
-| [PR #10](https://github.com/Roshan-Baghwar/quant-street/pull/10) | Merged MT5 pipeline implementation |
-| [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) | Initial strategy/risk baseline; inspect for exact approved details |
+| Dataset ID | `xauusd-m5-exness-v1` |
+| Source file | `XAUUSD_M5_Exness_raw.csv` |
+| Broker/server context | Exness MT5 demo / `Exness-MT5Trial8` |
+| Instrument / timeframe | XAUUSD / M5 |
+| Rows | 380,485 |
+| Coverage | 2021-07-02 10:10 UTC to 2026-11-13 21:55 UTC |
+| SHA-256 | `134a27660b097988a2cbae9b2ee65bb7a5ea79fddd0f4a0511f0fae15639fdf2` |
+| Storage | Local only; immutable; not committed to Git |
 
-If a linked path or record has moved, search the repository and update this index rather than creating a duplicate source of truth.
+Recorded structural checks:
+- 379,077 exact adjacent five-minute intervals.
+- 1,407 non-five-minute adjacent intervals.
+- 0 duplicate timestamps, 0 invalid OHLC rows, and 0 zero/non-positive tick-volume rows in the recorded audit.
+- All 1,407 irregular intervals reconcile exactly with the saved local gap inventory.
 
----
+The 1,407 intervals comprise 1,059 recurring 65-minute patterns, 249 Friday-to-Sunday patterns, and 99 remaining intervals. The 99 include 24 priority cases and 75 additional intervals grouped into 46 exact signatures. Historical schedule certification is incomplete.
 
-## 7. How to maintain this checkpoint
+Known limitation: the 2021-08-08 22:00 UTC candle is suspected anomalous and remains unresolved. Third-party Exness-labelled tick archives are unauthenticated diagnostic evidence, not authoritative data. Earlier MT5 records before 2021-07-02 10:10 UTC appeared at daily/hourly resolution, not M5, and are not included in v1.
 
-Update this file when any of the following occurs:
+**Important status distinction:** the original validator's `REVIEW_REQUIRED` result remains a valid record of its structural warning. It is not the current research-governance status. Roshan's later approval permits controlled research using this exact fingerprint under the manifest; it does not certify all intervals or make the data production-grade.
 
-- A milestone is completed, started, blocked, or materially re-scoped.
-- A hypothesis becomes an approved specification, or is rejected/retired.
-- A data source, dataset boundary, quality status, or exclusion policy changes.
-- A material risk, architecture, or execution decision is approved.
-- A PR is merged and changes the next task or authoritative document locations.
-- The next action changes enough that a new session could otherwise resume incorrectly.
+## 4. Data handling requirements
 
-For each update, preserve:
+- Preserve the raw source exactly. No modification, append, repair, fill, interpolation, resampling, deduplication, or silent deletion.
+- Expose non-five-minute intervals as time discontinuities. Never synthesize missing M5 bars or silently bridge gaps.
+- Retain `UNVERIFIED` where historical schedule causes are not established.
+- Every experiment must record dataset ID, source SHA-256, code revision, parameters, timezone/session assumptions, execution assumptions, and explicit gap/anomaly handling.
+- If an experiment has not declared how it handles an affected discontinuity or the suspected 2021-08-08 candle, halt or mark the affected evaluation ineligible rather than silently proceeding.
+- Historical explanation of a gap and experiment-level treatment of that gap are separate decisions.
 
-- checkpoint date;
-- current milestone and status;
-- completed work with issue/PR/commit links;
-- approved decisions versus provisional interpretations;
-- unresolved questions and blockers;
-- exact next action;
-- explicit restrictions on what must not happen yet.
+See the [Research Dataset v1 manifest](./xauusd/data/RESEARCH_DATASET_V1.md).
 
-Keep this file concise enough to orient a new session. Put detailed evidence and evolving discussion in the relevant issue, specification, audit report, or PR, then link it here.
+## 5. Current work sequence
+
+1. **Complete audit closure and dataset governance** — report and manifest are being added in the current documentation PR.
+2. **Backtester architecture** — define a strategy-agnostic engine: data loading, event ordering and candle timing, session/time handling, strategy interface, order/position lifecycle, execution assumptions, spread/commission/slippage, risk controls, analytics, and experiment provenance.
+3. **Engine implementation and validation** — small PRs; synthetic datasets and hand-calculated cases first; explicit tests for look-ahead bias, gaps, order timing, fills, costs, and risk.
+4. **Historical strategy experiments** — only after the engine's behavior is validated; keep each strategy hypothesis and experiment independent.
+5. **Demo forward-testing** — separate readiness decision based on meaningful trade counts, regime coverage, execution quality, risk handling, and operational stability.
+6. **Controlled production** — requires separate explicit approval for real capital, risk limits, monitoring, and independent strategy disable/rollback.
+
+The next engineering task after the documentation milestone is the backtester architecture specification. Do not let further open-ended historical schedule research block this work; preserve unsupported historical classifications as `UNVERIFIED`.
+
+## 6. Other strategy work
+
+- [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) contains the initial strategy/risk baseline; inspect its current merged files before relying on exact parameters.
+- EMA Cross-and-Retest Rejection remains a research candidate, not a validated edge. It may be among the first strategies tested after the generic engine is validated, but it must not dictate the engine architecture.
+- Magic Levels and other strategy candidates require their own explicit specifications, experiments, and evidence.
+- No strategy is approved for live deployment by the dataset research approval.
+
+## 7. Repository architecture and links
+
+QuantStreet is research-first and market-extensible. Keep strategy-specific logic under its market research track; introduce shared infrastructure only when justified by concrete use cases.
+
+- [Root README](../README.md)
+- [Architecture](../docs/ARCHITECTURE.md)
+- [Research Principles](../docs/RESEARCH_PRINCIPLES.md)
+- [Research tracks](./README.md)
+- [XAUUSD data workspace](./xauusd/data/README.md)
+- [MT5 acquisition pipeline](./xauusd/data/mt5/README.md)
+- [Issue #9 — MT5 acquisition and audit history](https://github.com/Roshan-Baghwar/quant-street/issues/9)
+- [Issue #16 — research approval and backtester foundation](https://github.com/Roshan-Baghwar/quant-street/issues/16)
+- [PR #10 — MT5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/pull/10)
+- [PR #15 — audit continuation checkpoint](https://github.com/Roshan-Baghwar/quant-street/pull/15)
+
+## 8. Update discipline
+
+Update this checkpoint when a material decision, milestone, dataset identity, approval scope, blocker, or next action changes. Put detailed evidence in its authoritative report/specification and link it here. Preserve the distinction between completed work, approved decisions, provisional interpretations, and unresolved questions.
