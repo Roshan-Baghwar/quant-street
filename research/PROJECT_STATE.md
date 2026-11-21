@@ -73,7 +73,7 @@ A trading idea is a hypothesis, not an established edge. Backtest results are no
 
 **Status:** **Current focus — data quality audit; dataset is NOT approved for strategy research.** 
 
-- [Issue #9 — Build reproducible Exness MT5 XAUUSD M5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/issues/9) remains open for runtime verification and historical gap audit.
+- [Issue #9 — Build reproducible Exness MT5 XAUUSD M5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/issues/9) remains open for final historical gap disposition, whole-dataset audit closure, and explicit research-eligibility decision; initial runtime and export verification have already been performed.
 - [PR #10 — Reproducible Exness MT5 XAUUSD M5 pipeline](https://github.com/Roshan-Baghwar/quant-street/pull/10) was merged into `dev` on 2026-11-15. Merge commit: `a1a6a7c7a47b6f322c491a4f607bd5834b784199`.
 - The pipeline provides MT5 diagnostics, raw history export, validation, setup instructions, and ignore rules. Raw CSVs and generated reports remain local and must not be committed.
 - Office-desktop runtime verification succeeded against an Exness MT5 demo terminal. The exporter produced 380,485 rows from 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC.
@@ -184,7 +184,8 @@ A validator `PASS` alone is not equivalent to research approval. A `REVIEW_REQUI
 | [Batch gap audit evidence](./xauusd/data/HISTORICAL_GAP_AUDIT_BATCH_2025-04_TO_2026-04.md) | Detailed evidence for nine batch-inspected priority gaps, 74 missing buckets, and 36 boundary comparisons; not final approval |
 | [Weekend closure and reopening audit](./xauusd/data/WEEKEND_CLOSURE_AUDIT.md) | Consolidated evidence for 249 weekend intervals, reopening-candle screening, 22 flagged events, and the 2021-08-08 candle anomaly; not dataset approval |
 | [Audit continuation checkpoint (2026-11-21)](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md) | Consolidated current state: 1,407-gap reconciliation, 99 remaining intervals / 46 patterns, 24 priority cases, and earliest-history boundary probe; not dataset approval |
-| [Issue #9 audit progress comment](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649) | Detailed runtime and gap-audit checkpoint |
+| [Issue #9 audit progress comment](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649) | Earlier detailed runtime and gap-audit checkpoint |
+| [Issue #9 continuation comment (2026-11-21)](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-7058550808) | Latest audit status and next steps, linked to PR #15 |
 | [PR #10](https://github.com/Roshan-Baghwar/quant-street/pull/10) | Merged MT5 pipeline implementation |
 | [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) | Initial strategy/risk baseline; inspect for exact approved details |
 
