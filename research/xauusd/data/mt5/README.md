@@ -87,15 +87,13 @@ The start boundary must include a timezone. Prefer ISO-8601 UTC with Z.
 
 The bar request is a maximum, not a guarantee. MT5 may return fewer bars because of terminal history availability or broker-side history. The exporter reports both the number returned and number retained after the boundary.
 
-### Important historical-resolution limitation
+### Historical-resolution limitation
 
-During initial investigation, MT5 returned daily/hourly records for older dates even when Python requested TIMEFRAME_M5. A 500,000-bar request returned 383,798 rows, including 3,314 older daily/hourly records before the first sustained M5 sequence.
+During the initial investigation, MT5 returned daily/hourly records for older dates even when Python requested TIMEFRAME_M5. A 500,000-bar request returned 383,798 records before the configured boundary, including 3,313 earlier records. A separate read-only probe found zero exact M5 intervals among those earlier records.
 
-The first sustained sequence of 100 consecutive five-minute intervals began at **2021-07-02 10:10:00 UTC**. This is the current provisional boundary, not a claim that every later row is complete or clean.
+The operational beginning of the approved v1 M5 dataset is **2021-07-02 10:10:00 UTC**. Earlier coarse-resolution records are not part of v1. This boundary does not certify every later row or establish that no earlier XAUUSD M5 history exists elsewhere.
 
 Never infer a record's actual resolution solely from the requested MT5 timeframe. Check timestamp intervals and inspect the validation report. Do not silently fill gaps, interpolate, resample, or delete irregular rows.
-
-If new evidence suggests an earlier reliable boundary, investigate and document it before changing --start-utc.
 
 ## 5. Audit the CSV
 
@@ -123,9 +121,9 @@ Status meanings:
 - REVIEW_REQUIRED: no structural errors detected, but warnings (such as non-five-minute intervals) need human classification.
 - FAIL: structural errors detected.
 
-Weekend/session closures and missing-data gaps can both produce non-five-minute intervals. The validator reports intervals; it does not decide automatically which are expected closures. Review the distribution and compare with the broker's trading schedule before using the data.
+The original v1 export's validator status was `REVIEW_REQUIRED` because it contained 1,407 non-five-minute intervals. This validator status remains a description of the structural audit; it is not the same as the later research-governance decision. Roshan subsequently approved the exact fingerprinted source for controlled historical research and backtester development under the [Research Dataset v1 manifest](../RESEARCH_DATASET_V1.md).
 
-A successful audit is a data-integrity checkpoint, not evidence of a trading edge.
+A successful validator run is a data-integrity checkpoint, not evidence of a trading edge. A `REVIEW_REQUIRED` status must not be bypassed by hiding irregular intervals; use the experiment-level controls in the manifest.
 
 ## 6. Local data and Git policy
 
@@ -140,8 +138,14 @@ The nested .gitignore excludes:
 
 Keep an independent backup of local datasets. GitHub is the source of truth for code and documentation, not the market-data store.
 
-## 7. Current research boundary
+## 7. Approved v1 research boundary
 
-Provisional earliest M5 boundary: 2021-07-02 10:10:00 UTC.
+The exact source identified in [Research Dataset v1](../RESEARCH_DATASET_V1.md) is approved for controlled historical research and backtester development only.
 
-The boundary remains provisional until a complete export is audited and the interval history is understood. Do not calculate EMA20/ATR14 or begin strategy testing as part of this pipeline task.
+- Preserve the source CSV unchanged.
+- Expose irregular timestamp intervals; never fabricate missing M5 bars.
+- Keep unresolved historical schedule classifications `UNVERIFIED`.
+- Require every experiment to record the source fingerprint and explicit gap/anomaly handling.
+- The suspected 2021-08-08 22:00 UTC candle must remain unchanged and be explicitly handled by experiments that may use it.
+
+This pipeline does not authorise demo forward-testing, live order placement, or production deployment with real capital. Those require separate readiness reviews and explicit approval.

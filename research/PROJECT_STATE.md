@@ -69,41 +69,32 @@ QuantStreet is a research-first quantitative trading initiative within the broad
 
 A trading idea is a hypothesis, not an established edge. Backtest results are not guarantees. Research, paper trading, and live deployment are separate approval stages.
 
-### Active workstream: XAUUSD historical data acquisition and quality audit
+### Active workstream: XAUUSD historical research data and backtester foundation
 
-**Status:** **Current focus — data quality audit; dataset is NOT approved for strategy research.** 
+**Status:** **Research Dataset v1 approved for controlled historical research and backtester development.** Demo forward-testing and live production are not approved.
 
-- [Issue #9 — Build reproducible Exness MT5 XAUUSD M5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/issues/9) remains open for final historical gap disposition, whole-dataset audit closure, and explicit research-eligibility decision; initial runtime and export verification have already been performed.
-- [PR #10 — Reproducible Exness MT5 XAUUSD M5 pipeline](https://github.com/Roshan-Baghwar/quant-street/pull/10) was merged into `dev` on 2026-11-15. Merge commit: `a1a6a7c7a47b6f322c491a4f607bd5834b784199`.
-- The pipeline provides MT5 diagnostics, raw history export, validation, setup instructions, and ignore rules. Raw CSVs and generated reports remain local and must not be committed.
-- Office-desktop runtime verification succeeded against an Exness MT5 demo terminal. The exporter produced 380,485 rows from 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC.
-- Initial validator result: `REVIEW_REQUIRED`; 1,407 adjacent intervals are not exactly five minutes. No duplicate timestamps, invalid OHLC rows, or zero tick-volume rows were reported in that run.
-- A local gap inspection found 1,059 recurring 65-minute intervals and 64 other intraday gaps, of which 17 were short 10–60-minute gaps; additional longer closures were also present. These are diagnostic counts, not proof of each gap's cause.
-- Official Exness schedule information explains the recurring daily rollover pattern in the current schedule. Historical schedules still need date-specific verification before classifying older intervals.
-- An audit progress comment with detailed statistics, priority dates, source links, provisional interpretations, and next actions is recorded on [Issue #9](https://github.com/Roshan-Baghwar/quant-street/issues/9#issuecomment-6892761649).
+- [Issue #9 — Build reproducible Exness MT5 XAUUSD M5 acquisition pipeline](https://github.com/Roshan-Baghwar/quant-street/issues/9) preserves the original acquisition and audit history.
+- [PR #10 — Reproducible Exness MT5 XAUUSD M5 pipeline](https://github.com/Roshan-Baghwar/quant-street/pull/10) was merged into `dev` on 2026-11-15.
+- [Issue #16 — Close XAUUSD data audit and begin backtesting foundation](https://github.com/Roshan-Baghwar/quant-street/issues/16) records Roshan's explicit approval on 2026-11-21 for controlled historical research and backtester development.
+- [Research Dataset v1 manifest](./xauusd/data/RESEARCH_DATASET_V1.md) defines the immutable source identity and mandatory experiment handling.
+- [Audit closure report](./xauusd/data/AUDIT_CLOSURE_REPORT_2026-11-21.md) consolidates the structural checks, irregular interval inventory, known anomaly, and limitations.
+- [Audit continuation checkpoint](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md) is retained as the historical checkpoint from before research approval.
 
-**Latest audit checkpoint (2026-11-21):** The 2026-11-19 evidence remains intact and has been extended by [Audit continuation checkpoint](./xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md). The original 380,485-row CSV was reconciled against the local gap inventory: all 1,407 irregular intervals matched exactly, with zero raw-only or inventory-only gaps; duplicate timestamps, invalid OHLC, and zero/non-positive tick volume were all zero. The 1,407 intervals group by observed pattern into 1,059 recurring 65-minute intervals, 249 Friday-to-Sunday intervals (55 at 2,945 minutes and 194 at 2,950 minutes), and 99 remaining intervals. The 99 comprise the 24 priority cases already investigated plus 75 additional cases grouped into 46 exact signatures. The 75 are not yet historically classified; calendar patterns are triage clues only. A read-only MT5 history probe on 2026-11-21 returned 3,313 records before the configured 2021-07-02 10:10 UTC boundary, but none of those intervals was M5 (0 exact M5, 3,313 non-M5). Retain 2021-07-02 10:10 UTC as the operational beginning of the first sustained M5 sequence; do not append earlier coarse-resolution records. The probe's current history is newer than the original capture and does not replace the raw CSV. Dataset status remains `REVIEW_REQUIRED`; no research exclusion policy or research approval has been granted.
+**Dataset identity:** `xauusd-m5-exness-v1`, original local file `XAUUSD_M5_Exness_raw.csv`, 380,485 rows, 2021-07-02 10:10 UTC through 2026-11-13 21:55 UTC, SHA-256 `134a27660b097988a2cbae9b2ee65bb7a5ea79fddd0f4a0511f0fae15639fdf2`. The raw file is local and immutable; it is not committed to Git.
 
-**Current irregular-interval scope:** 1,407 total intervals = 1,059 recurring 65-minute patterns + 249 Friday-to-Sunday patterns + 99 remaining intervals. The 99 contain 24 priority cases already investigated and 75 additional intervals grouped into 46 exact signatures. Repeated calendar-aligned groups suggest likely holiday/early-close patterns, but historical Exness schedules have not been established for them. Two repeated clusters remain especially unexplained: 2022-02-23/24/25 (01:50→03:50 UTC) and 2023-03-13/14/15 (20:55→23:00 UTC). Pattern grouping is triage, not historical certification. Current schedule evidence must not be extrapolated backwards; the third-party archive is unauthenticated and not proven independent of the MT5 demo feed.
+Recorded structural checks: 379,077 exact adjacent five-minute intervals; 1,407 non-five-minute intervals; zero duplicate timestamps, invalid OHLC rows, or zero/non-positive tick-volume rows. All 1,407 irregular intervals reconcile exactly with the saved local gap inventory.
 
-**Earliest-history decision (2026-11-21):** A read-only request for 500,000 M5 bars returned 385,178 rows, including 3,313 records before the configured boundary. Those 3,313 records had zero exact M5 intervals and 3,313 non-M5 intervals; they appear as daily/hourly-resolution records. Keep `2021-07-02 10:10 UTC` as the operational beginning of the first sustained M5 sequence. Do not append earlier records or replace the original export. The current probe returned 381,865 rows at/after the boundary, compared with the original export's 380,485 rows; this is a later terminal-history snapshot, not a replacement dataset.
+The irregular intervals comprise 1,059 recurring 65-minute patterns, 249 Friday-to-Sunday patterns, and 99 remaining intervals. The 99 include 24 priority cases and 75 additional intervals grouped into 46 exact signatures. Historical schedule certification remains incomplete. The 2021-08-08 22:00 UTC candle remains a suspected anomaly. Third-party Exness-labelled tick archives are unauthenticated diagnostic evidence only. Earlier MT5 records before 2021-07-02 10:10 UTC appeared at daily/hourly resolution, not M5, and are not part of v1.
 
-**Next task:** Finish the 99-interval triage by creating a complete interval-level disposition manifest for all 1,407 intervals, retaining `UNVERIFIED` where historical evidence is absent. Then run final whole-dataset validation and prepare a final audit report plus a proposed research eligibility/exclusion policy for Roshan's explicit decision. No EMA calculations, strategy backtesting, optimisation, paper trading, or live execution is approved.
+**Status distinction:** the original validator's `REVIEW_REQUIRED` result remains a valid structural-audit observation. It is distinct from the later research-governance approval. The approval permits controlled research using this exact fingerprint under the manifest; it does not certify every gap or make the dataset production-grade.
 
-Agreed classification vocabulary:
-
-- `SCHEDULED_CLOSURE`
-- `EXTENDED_SCHEDULED_CLOSURE`
-- `POSSIBLE_DATA_INTERRUPTION`
-- `UNVERIFIED`
-
-Do not delete, fill, interpolate, resample, or silently discard candles/gaps. Do not modify the raw CSV. Use local diagnostic scripts and share compact outputs; do not repeatedly request or upload the raw dataset when targeted summaries are sufficient.
+**Current next task:** design the reusable, strategy-agnostic backtesting foundation. Further open-ended historical schedule research must not block this work; retain unsupported historical classifications as `UNVERIFIED`.
 
 ### Other XAUUSD strategy work
 
 - [PR #8](https://github.com/Roshan-Baghwar/quant-street/pull/8) records the initial strategy/risk baseline and was previously merged into `dev`. Inspect the PR and current files for exact approved details before relying on any parameter or risk figure.
 - The EMA Cross-and-Retest Rejection concept is a **research candidate**, not a validated strategy or established edge. Its discussions/specification are separate from the current data-audit task.
-- Strategy calculations, indicator analysis, backtesting, optimisation, and performance claims remain blocked until the historical dataset is audited and explicitly approved by Roshan.
+- Strategy calculations and historical experiments may proceed under the approved Research Dataset v1 manifest. Strategy-specific testing should follow validation of the generic backtester; optimisation and performance claims require reproducible experiment records and appropriate out-of-sample/robustness checks. Demo forward-testing and live execution remain separately gated.
 - No live trading is authorised by these research records.
 
 ---
@@ -146,7 +137,7 @@ Pinned dependencies: `MetaTrader5==5.0.6231`, `pandas==3.1.1`.
 - Duplicate rows: 0.
 - Invalid OHLC rows: 0.
 - Zero tick-volume rows: 0.
-- First sustained sequence of 100 consecutive M5 intervals begins at the provisional boundary and continues through 2021-07-02 18:30 UTC.
+- First sustained sequence of 100 consecutive M5 intervals begins at the operational v1 boundary and continues through 2021-07-02 18:30 UTC.
 - Validator status: `REVIEW_REQUIRED`, because irregular intervals still require classification.
 
 The provisional start boundary is not a complete historical integrity certification. The raw export and generated audit files exist only on the user's local machine; their paths and contents are not part of this repository.
@@ -155,18 +146,18 @@ The provisional start boundary is not a complete historical integrity certificat
 
 ## 5. Research decision safeguards
 
-Before any strategy research begins on this dataset:
+The exact source identified by Research Dataset v1 is approved for controlled historical research and backtester development. This approval is conditional on the controls in the dataset manifest:
 
-1. Resolve or explicitly disposition the irregular intervals with historical schedule evidence where available.
-2. Separate scheduled market closures from possible missing-data/feed interruptions.
-3. Review the earliest-history boundary and any known MT5 timeframe anomalies.
-4. Confirm the validator's results and document any limitations that remain.
-5. Produce a reviewed historical-data quality record in the repository, without committing raw market data.
-6. Obtain Roshan's explicit approval to freeze/version the dataset for a named research purpose.
+1. Preserve the original raw CSV unchanged; do not append, repair, fill, interpolate, resample, deduplicate, or silently discard observations.
+2. Expose all non-five-minute timestamp intervals as discontinuities. Do not synthesize missing M5 candles or silently bridge gaps.
+3. Keep unsupported historical schedule explanations `UNVERIFIED`.
+4. Require each experiment to record the dataset version, source SHA-256, code revision, timezone/session assumptions, execution assumptions, and explicit gap/anomaly handling.
+5. If affected-data handling is not configured, halt or mark the affected evaluation ineligible rather than silently proceeding.
+6. Keep historical gap explanation separate from experiment-level treatment.
 
-A validator `PASS` alone is not equivalent to research approval. A `REVIEW_REQUIRED` result is not a reason to silently discard irregular intervals. Any exclusion policy must be explicit, justified, reproducible, and approved before use.
+The original validator's `REVIEW_REQUIRED` status records structural warnings; it does not override Roshan's later research approval. Conversely, the research approval does not certify all historical gaps or establish production readiness.
 
----
+Demo forward-testing requires a separate readiness review and explicit approval. Live deployment with real capital requires another separate approval after historical robustness, forward execution, risk, and operational criteria are met. A validator `PASS` or profitable backtest alone is not deployment approval.
 
 ## 6. Key links
 

@@ -113,15 +113,27 @@ These are research governance stages, not claims that every stage or supporting 
 
 The initial work is research and documentation. No live trading system is implied by this repository's existence.
 
-## Current XAUUSD data-audit status (2026-11-21)
+## Current XAUUSD research-data status (2026-11-21)
 
-The first active research track is still blocked on historical-data quality review. The original local Exness MT5 XAUUSD M5 export contains 380,485 rows and 1,407 irregular adjacent intervals. These reconcile into 1,059 recurring 65-minute patterns, 249 Friday-to-Sunday weekend patterns, and 99 remaining irregular intervals. The 99 include 24 priority cases already investigated and 75 additional intervals grouped into 46 exact signatures. Pattern grouping does not certify historical Exness schedules.
+The original local Exness MT5 XAUUSD M5 export is approved for **controlled historical research and backtester development** under [Issue #16](https://github.com/Roshan-Baghwar/quant-street/issues/16).
 
-A read-only MT5 history probe found 3,313 earlier records before the configured 2021-07-02 10:10 UTC boundary, but none of those records formed an exact M5 interval. Keep that timestamp as the operational start of the first sustained M5 sequence; do not append the earlier daily/hourly-resolution records.
+Research Dataset v1 identity:
+- Version: `xauusd-m5-exness-v1`
+- Rows: 380,485
+- Coverage: 2021-07-02 10:10 UTC to 2026-11-13 21:55 UTC
+- SHA-256: `134a27660b097988a2cbae9b2ee65bb7a5ea79fddd0f4a0511f0fae15639fdf2`
 
-The dataset remains `REVIEW_REQUIRED`. No research exclusion policy or research-eligible dataset has been approved. Do not begin EMA calculations, strategy backtesting, optimisation, paper trading, or live execution until the audit is complete and Roshan explicitly approves the dataset for a named purpose.
+The dataset contains 1,407 non-five-minute adjacent intervals: 1,059 recurring 65-minute patterns, 249 Friday-to-Sunday patterns, and 99 remaining intervals. Historical explanations remain incomplete. The 2021-08-08 22:00 UTC candle remains a suspected anomaly. Third-party tick archives used in selected investigations are unauthenticated diagnostic evidence, not authoritative data.
 
-See [QuantStreet Project State](research/PROJECT_STATE.md) and the [2026-11-21 XAUUSD audit continuation checkpoint](research/xauusd/data/AUDIT_CONTINUATION_CHECKPOINT_2026-11-21.md) for the complete status and next steps.
+The raw CSV is local and immutable; it is not stored in Git. Every experiment must record the dataset fingerprint and explicit gap/anomaly handling. Do not fabricate missing candles, silently bridge discontinuities, or claim all gaps are verified.
+
+See the [Research Dataset v1 manifest](research/xauusd/data/RESEARCH_DATASET_V1.md), [audit closure report](research/xauusd/data/AUDIT_CLOSURE_REPORT_2026-11-21.md), and [QuantStreet Project State](research/PROJECT_STATE.md).
+
+**Permitted:** strategy-agnostic backtester development, engine validation, and controlled historical experiments under the manifest.
+
+**Not authorised:** demo forward-testing, live execution, or real-capital deployment. These require separate readiness reviews and explicit approval.
+
+The next engineering milestone is a strategy-agnostic backtesting foundation. Correct event ordering, no look-ahead, time/session awareness, configurable execution assumptions and costs, risk controls, analytics, reproducible experiment metadata, and synthetic/hand-calculated validation cases must be designed before strategy-specific implementation. EMA Cross-and-Retest may be an early research candidate, but it must not dictate the generic engine design.
 
 ## Working approach
 
