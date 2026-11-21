@@ -67,7 +67,6 @@ These are governance stages, not claims that every stage or supporting system cu
 
 ### XAUUSD M5 Research Dataset v1
 
-<badge-placeholder/>
 
 The original local Exness MT5 XAUUSD M5 export is approved for **controlled historical research and backtester development** under [Issue #16](https://github.com/Roshan-Baghwar/quant-street/issues/16).
 
