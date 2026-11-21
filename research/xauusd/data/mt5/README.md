@@ -21,7 +21,7 @@ Open Command Prompt in this directory (or use the equivalent path in your clone)
 
 ```bat
 py -3.14 -m venv .venv
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
@@ -41,7 +41,7 @@ If a future Python/MT5 package combination requires different versions, test it 
 5. In Command Prompt, run:
 
 ```bat
-python scripts\\mt5_diagnostic.py
+python scripts\mt5_diagnostic.py
 ```
 
 The diagnostic prints terminal name/company/build, server, account trade mode, currency, balance, XAUUSD symbol specifications, and a small recent M5 sample. It deliberately omits account login IDs and credentials.
@@ -59,7 +59,7 @@ The exporter refuses non-demo accounts by default. Do not use --allow-non-demo u
 Run:
 
 ```bat
-python scripts\\mt5_export_raw_history.py
+python scripts\mt5_export_raw_history.py
 ```
 
 Default settings:
@@ -67,7 +67,7 @@ Default settings:
 - Timeframe: MT5 TIMEFRAME_M5
 - Requested maximum: 500,000 most-recent bars
 - Inclusive provisional UTC start boundary: 2021-07-02T10:10:00Z
-- Output directory: research\\xauusd\\data\\mt5\\output\\
+- Output directory: research\xauusd\data\mt5\output\
 
 The output directory contains:
 - XAUUSD_M5_Exness_raw.csv
@@ -78,9 +78,9 @@ The CSV retains the MT5 fields returned by the terminal and adds a readable time
 Optional arguments:
 
 ```bat
-python scripts\\mt5_export_raw_history.py --bars 500000
-python scripts\\mt5_export_raw_history.py --start-utc 2021-07-02T10:10:00Z
-python scripts\\mt5_export_raw_history.py --output-dir D:\\QuantStreet\\market-data\\xauusd
+python scripts\mt5_export_raw_history.py --bars 500000
+python scripts\mt5_export_raw_history.py --start-utc 2021-07-02T10:10:00Z
+python scripts\mt5_export_raw_history.py --output-dir D:\QuantStreet\market-data\xauusd
 ```
 
 The start boundary must include a timezone. Prefer ISO-8601 UTC with Z.
@@ -100,7 +100,7 @@ Never infer a record's actual resolution solely from the requested MT5 timeframe
 Run:
 
 ```bat
-python scripts\\mt5_validate_export.py output\\XAUUSD_M5_Exness_raw.csv
+python scripts\mt5_validate_export.py output\XAUUSD_M5_Exness_raw.csv
 ```
 
 If the output directory is elsewhere, pass the actual CSV path.
